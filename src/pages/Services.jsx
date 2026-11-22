@@ -36,7 +36,7 @@ export default function Services() {
             />
 
             <section className="relative gradient-hero overflow-hidden pt-16 lg:pt-28 pb-16 lg:pb-20">
-                <div className="pointer-events-none absolute inset-0 bg-dots opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+                <div className="pointer-events-none absolute inset-0 bg-dots opacity-40 mask-[radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
                 <div className="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full gradient-brand opacity-15 blur-3xl animate-blob" />
                 <div className="container-page relative max-w-3xl text-center">
                     <p className="animate-fade-up text-xs font-bold uppercase tracking-[0.18em] text-brand">Our Services</p>
@@ -51,7 +51,7 @@ export default function Services() {
 
             {/* Sticky category jump bar */}
             <div className="sticky top-18 z-30 border-y border-border bg-background/90 backdrop-blur-lg">
-                <div className="container-page flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
+                <div className="container-page flex gap-2 overflow-x-auto py-3 scrollbar-none">
                     {cats.map((key) => {
                         const Icon = CATEGORY_ICONS[key] || Sparkles;
                         return (
