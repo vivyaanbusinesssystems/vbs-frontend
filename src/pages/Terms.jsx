@@ -6,18 +6,18 @@ export default function Terms() {
         {
             icon: CheckCircle,
             title: "1. Acceptance of Terms",
-            content: "By accessing and using the Vivyaan Business Systems Pvt. Ltd. website and services, you accept and agree to be bound by these terms. If you do not agree, please do not use our website or services."
+            content: "By accessing and using the Vivyaan Business Systems Private Limited website and services, you accept and agree to be bound by these terms. If you do not agree, please do not use our website or services."
         },
         {
             icon: Briefcase,
             title: "2. Our Services",
-            content: "Vivyaan Business Systems Pvt. Ltd. (\"Vivyaan\", \"we\", \"us\") is a business-to-business company. We provide recruitment, staffing, manpower and software services, including an online ordering platform (software as a service) for restaurants. The specific scope, fees and timelines of each engagement are set out in the proposal, agreement or plan chosen by the client."
+            content: "Vivyaan Business Systems Private Limited (\"Vivyaan\", \"we\", \"us\") is a business-to-business company. We provide recruitment, staffing, manpower and software services, including an online ordering platform (software as a service) for restaurants. The specific scope, fees and timelines of each engagement are set out in the proposal, agreement or plan chosen by the client."
         },
         {
             icon: Cpu,
             title: "3. Online Ordering Platform: Who Does What",
             content: [
-                "The online ordering platform is operated and managed by Vivyaan. Vivyaan Business Systems Pvt. Ltd. is the business and compliance owner of the platform and uses technology provided by an independent developer.",
+                "The online ordering platform is operated and managed by Vivyaan. Vivyaan Business Systems Private Limited is the business and compliance owner of the platform and uses technology provided by an independent developer.",
                 "Vivyaan provides software. It is not an e-commerce marketplace, a payment aggregator, or a food business operator. Vivyaan does not sell food, does not employ riders, and does not receive, hold or settle customers' payments.",
                 "Each shop owner is responsible for their own licences and registrations (such as FSSAI), taxes, customer disputes and refunds. Customers pay the shop directly, through the shop's own payment account, by cash on delivery, or by UPI at the table."
             ]
@@ -71,13 +71,18 @@ export default function Terms() {
                 { to: "/legal/terms-and-conditions", label: "Terms & Conditions for Customers" },
                 { to: "/legal/privacy", label: "Privacy for Customers" },
             ],
+        },
+        {
+            icon: Scale,
+            title: "12. Governing Law and Jurisdiction",
+            content: "These terms are governed by the laws of India. Subject to any rights you have under consumer protection law, the courts at Sultanpur, Uttar Pradesh have exclusive jurisdiction over any dispute arising from them."
         }
     ];
 
     return (
         <LegalPage
             seoTitle="Terms & Conditions"
-            seoDescription="Terms & Conditions for the recruitment, staffing, manpower and software services, including the online ordering platform, of Vivyaan Business Systems Pvt. Ltd."
+            seoDescription="Terms & Conditions for the recruitment, staffing, manpower and software services, including the online ordering platform, of Vivyaan Business Systems Private Limited"
             seoUrl="https://www.vivyaanbusinesssystems.com/terms-and-conditions"
             title="Terms & Conditions"
             intro="Please read these terms carefully before using our website and services. They explain your rights, your responsibilities, and how our services work."

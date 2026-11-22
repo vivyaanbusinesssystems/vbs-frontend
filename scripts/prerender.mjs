@@ -7,14 +7,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadEnv } from "vite";
 import { SERVICES } from "../src/lib/services-data.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
 
-// Pages that are fully static. (The /legal/* pages load their text from the platform in the browser, so they are
-// left to the normal app; the host serves index.html for them.)
+// Pages that are fully static. The /legal/* pages are added below once their text is fetched from the platform.
 const STATIC_ROUTES = [
     "/",
     "/about",
@@ -30,6 +30,42 @@ const STATIC_ROUTES = [
 ];
 const routes = [...STATIC_ROUTES, ...SERVICES.map((s) => `/services/${s.slug}`)];
 
+// The platform documents (/legal/*): fetched now from the platform backend and written into the page, so the
+// Razorpay scanner and search engines see the full text. Keep in step with DOCS in src/pages/PlatformLegal.jsx.
+const LEGAL = {
+    "/legal/owner-terms-and-conditions": "owner_terms",
+    "/legal/owner-privacy": "owner_privacy",
+    "/legal/terms-and-conditions": "customer_terms",
+    "/legal/privacy": "privacy",
+};
+const SAAS_API = String(loadEnv("production", root, "").VITE_SAAS_API_URL || "").replace(/\/+$/, "");
+const legalData = {};   // route -> { key, title, body }
+async function fetchLegal(key) {
+    for (let attempt = 1; attempt <= 2; attempt++) {   // a sleeping free server can take a minute to wake up
+        try {
+            const r = await fetch(`${SAAS_API}/legal/public/${key}`, { signal: AbortSignal.timeout(90000), headers: { Accept: "application/json" } });
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            const d = await r.json();
+            if (d && d.body) return d;
+            throw new Error("empty");
+        } catch (e) {
+            if (attempt === 2) throw e;
+        }
+    }
+}
+if (!SAAS_API) {
+    console.warn("prerender: WARNING VITE_SAAS_API_URL is not set, the /legal/* pages are NOT prerendered and will show an error");
+} else {
+    for (const [route, key] of Object.entries(LEGAL)) {
+        try {
+            legalData[route] = await fetchLegal(key);
+            routes.push(route);
+        } catch (e) {
+            console.warn(`prerender: WARNING could not fetch ${key} from ${SAAS_API} (${e.message}); ${route} is NOT prerendered`);
+        }
+    }
+}
+
 const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
 const template = await fs.readFile(path.join(dist, "index.html"), "utf8");
 
@@ -44,7 +80,11 @@ if (!stripped.includes('<div id="root"></div>')) {
 
 let written = 0;
 for (const url of routes) {
+    const legal = legalData[url];
+    globalThis.__LEGAL__ = legal ? { [legal.key]: legal } : undefined;
     const { html, head } = await render(url);
+    // the same text for the browser, so it takes over the page without a flash or a mismatch
+    const legalScript = legal ? `<script>window.__LEGAL__=${JSON.stringify({ [legal.key]: legal }).replace(/</g, "\\u003c")}</script>\n` : "";
     if (!html || html.length < 500) throw new Error(`prerender: ${url} produced almost no HTML`);
     // A pending Suspense boundary (<!--$?-->) or a leftover loading spinner means the page content was NOT inlined.
     if (html.includes("<!--$?-->") || html.includes('<template id="B:') || html.includes("animate-spin")) {
@@ -52,7 +92,7 @@ for (const url of routes) {
     }
 
     const page = stripped
-        .replace("</head>", `${head}\n</head>`)
+        .replace("</head>", `${head}\n${legalScript}</head>`)
         .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
 
     const file = url === "/" ? path.join(dist, "index.html") : path.join(dist, url.slice(1), "index.html");

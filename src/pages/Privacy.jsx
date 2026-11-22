@@ -43,7 +43,7 @@ export default function Privacy() {
             title: "7. Your Rights and Grievances",
             content: [
                 "You may ask to access, correct or erase your personal information, and may raise a complaint about how it is handled.",
-                "Grievance Officer: Vivek Dubey, Vivyaan Business Systems Pvt. Ltd., vivek@vivyaanbusinesssystems.com. We acknowledge a complaint within 24 hours and aim to resolve it within 15 days."
+                "Grievance Officer: Vivek Dubey, Vivyaan Business Systems Private Limited, vivek@vivyaanbusinesssystems.com. We acknowledge a complaint within 24 hours and aim to resolve it within 15 days."
             ]
         },
         {
@@ -65,10 +65,10 @@ export default function Privacy() {
     return (
         <LegalPage
             seoTitle="Privacy Policy"
-            seoDescription="How Vivyaan Business Systems Pvt. Ltd. collects, uses and protects personal information, including customer data on shop websites."
+            seoDescription="How Vivyaan Business Systems Private Limited collects, uses and protects personal information, including customer data on shop websites."
             seoUrl="https://www.vivyaanbusinesssystems.com/privacy-policy"
             title="Privacy Policy"
-            intro="Your privacy matters to us. This policy explains how Vivyaan Business Systems Pvt. Ltd. collects, uses and protects your information."
+            intro="Your privacy matters to us. This policy explains how Vivyaan Business Systems Private Limited collects, uses and protects your information."
             updated="17 November 2026"
             sections={sections}
         />

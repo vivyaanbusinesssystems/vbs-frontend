@@ -72,7 +72,7 @@ export default function LegalPage({ seoTitle, seoDescription, seoUrl, eyebrow = 
                     <Reveal>
                         <div className="rounded-3xl gradient-brand p-8 sm:p-10 text-brand-foreground">
                             <h2 className="text-xl sm:text-2xl font-bold">Questions about this policy?</h2>
-                            <p className="mt-2 text-brand-foreground/80">Vivyaan Business Systems Pvt. Ltd.</p>
+                            <p className="mt-2 text-brand-foreground/80">Vivyaan Business Systems Private Limited</p>
                             <ul className="mt-5 space-y-3 text-sm">
                                 <li className="flex gap-3"><MapPin className="h-4 w-4 mt-0.5 shrink-0 text-highlight" />1157/9 Naya Nagar South, Sirwara Road, Sultanpur, 228001, Uttar Pradesh, India</li>
                                 <li className="flex gap-3"><Phone className="h-4 w-4 mt-0.5 shrink-0 text-highlight" /><a href="tel:+919151566767" className="hover:underline">+91 91515 66767</a></li>

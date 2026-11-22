@@ -58,7 +58,7 @@ export default function Contact() {
                         <Reveal direction="left" delay={320}>
                             <ContactCard icon={ShieldCheck} title="Grievance Officer">
                                 Vivek Dubey, Grievance Officer<br />
-                                Vivyaan Business Systems Pvt. Ltd.<br />
+                                Vivyaan Business Systems Private Limited<br />
                                 <a href="mailto:vivek@vivyaanbusinesssystems.com" className="hover:text-brand break-all">vivek@vivyaanbusinesssystems.com</a>
                                 <span className="mt-2 block">
                                     We acknowledge complaints within 24 hours and aim to resolve them within 15 days.

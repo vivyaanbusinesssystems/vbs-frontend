@@ -77,14 +77,14 @@ function Hero() {
             <div className="container-page relative grid lg:grid-cols-2 gap-14 pt-10 pb-14 lg:py-24 items-center">
                 <div>
                     <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-background/70 backdrop-blur px-3.5 py-1.5 text-sm font-semibold text-brand shadow-sm">
-                        <Sparkles className="h-3.5 w-3.5" /> Vivyaan Business Systems Pvt. Ltd.
+                        <Sparkles className="h-3.5 w-3.5" /> Vivyaan Business Systems Private Limited
                     </span>
                     <h1 className="animate-fade-up [animation-delay:100ms] mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] text-foreground">
                         Empowering Businesses with{" "}
                         <span className="text-gradient-brand">Smart Workforce &amp; Technology Solutions</span>
                     </h1>
                     <p className="animate-fade-up [animation-delay:200ms] mt-5 text-lg text-muted-foreground max-w-xl leading-relaxed">
-                        Vivyaan Business Systems Pvt. Ltd. is a growing workforce solutions and recruitment company focused on helping businesses find the right talent for their evolving workforce needs.
+                        Vivyaan Business Systems Private Limited is a growing workforce solutions and recruitment company focused on helping businesses find the right talent for their evolving workforce needs.
                     </p>
 
                     <div className="animate-fade-up [animation-delay:300ms] mt-8 flex flex-wrap gap-3">
@@ -626,7 +626,7 @@ function PreFooterCTA() {
                                 Ready to Grow Your Business?
                             </h2>
                             <p className="mt-4 text-brand-foreground/80 max-w-2xl mx-auto text-lg">
-                                Whether you need permanent employees, temporary staffing, or comprehensive manpower support, Vivyaan Business Systems Pvt. Ltd. is here to help. Partner with us to build stronger teams, optimise operations, and accelerate business growth.
+                                Whether you need permanent employees, temporary staffing, or comprehensive manpower support, Vivyaan Business Systems Private Limited is here to help. Partner with us to build stronger teams, optimise operations, and accelerate business growth.
                             </p>
                             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                                 <Link

@@ -39,7 +39,10 @@ function parseBody(text) {
 export default function PlatformLegal() {
     const { doc } = useParams();
     const meta = DOCS[doc];
-    const [state, setState] = useState({ status: "loading", data: null, doc });
+    // the build writes this page's text into the HTML (scripts/prerender.mjs -> window.__LEGAL__), so scanners that do not run
+    // JavaScript see the full document; the browser still refreshes it from the platform below
+    const preloaded = meta ? globalThis.__LEGAL__?.[meta.key] : null;
+    const [state, setState] = useState(preloaded?.body ? { status: "ready", data: preloaded, doc } : { status: "loading", data: null, doc });
     const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
@@ -55,7 +58,8 @@ export default function PlatformLegal() {
                 if (d && d.body) setState({ status: "ready", data: d, doc });
                 else throw new Error("empty");
             })
-            .catch((e) => { if (e.name !== "AbortError") setState({ status: "error", data: null, doc }); });
+            // a failed refresh never hides text that is already showing
+            .catch((e) => { if (e.name !== "AbortError") setState((s) => (s.doc === doc && s.status === "ready" ? s : { status: "error", data: null, doc })); });
         return () => controller.abort();
     }, [meta, attempt, doc]);
 
@@ -78,14 +82,14 @@ export default function PlatformLegal() {
 
     // an answer for another document (the visitor switched pages) counts as still loading
     const current = state.doc === doc ? state : { status: API ? "loading" : "error", data: null };
-    const status = !API ? "error" : current.status;
+    const status = !API && current.status !== "ready" ? "error" : current.status;
     const blocks = status === "ready" ? parseBody(current.data.body) : [];
 
     return (
         <div className="animate-page-in pb-20 lg:pb-12">
             <SEO
                 title={meta.label}
-                description={`${meta.label} for the Vivyaan online ordering platform, operated and managed by Vivyaan Business Systems Pvt. Ltd.`}
+                description={`${meta.label} for the Vivyaan online ordering platform, operated and managed by Vivyaan Business Systems Private Limited`}
                 url={`https://www.vivyaanbusinesssystems.com/legal/${doc}`}
             />
 

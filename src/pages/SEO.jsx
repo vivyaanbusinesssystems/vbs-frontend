@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { SITE_URL, SITE_NAME, OG_IMAGE } from "../lib/site";
 
 const DEFAULT_DESC =
-    "Recruitment, staffing, manpower and software services for businesses across India, from Vivyaan Business Systems Pvt. Ltd.";
+    "Recruitment, staffing, manpower and software services for businesses across India, from Vivyaan Business Systems Private Limited";
 
 // Search results cut titles at about 60 characters and descriptions at about 155
 const MAX_TITLE = 65;
@@ -20,7 +20,7 @@ const ld = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
 
 /**
  * Per-page search and social tags.
- *  title          page name; the company name is added ("About Us | Vivyaan Business Systems Pvt. Ltd.")
+ *  title          page name; the company name is added ("About Us | Vivyaan Business Systems Private Limited")
  *  absoluteTitle  use instead of title when the whole title is written out (the Home page)
  *  description    shortened automatically to fit search results
  *  url            the page's full address (also the canonical link)

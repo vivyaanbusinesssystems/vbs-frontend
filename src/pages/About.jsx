@@ -59,7 +59,7 @@ export default function About() {
                         Powering Businesses with <span className="text-gradient-brand">Exceptional Talent</span>
                     </h1>
                     <p className="animate-fade-up [animation-delay:200ms] mt-6 text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                        Vivyaan Business Systems Pvt. Ltd. is a growing workforce solutions and recruitment company focused on helping businesses find the right talent for their evolving workforce needs.
+                        Vivyaan Business Systems Private Limited is a growing workforce solutions and recruitment company focused on helping businesses find the right talent for their evolving workforce needs.
                     </p>
                 </div>
             </section>

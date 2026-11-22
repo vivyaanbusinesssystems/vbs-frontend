@@ -132,7 +132,7 @@ export default function Footer() {
                         ))}
                     </nav>
                     <div className="flex flex-col lg:flex-row items-center justify-between gap-2 text-center lg:text-left">
-                        <p>© {new Date().getFullYear()} Vivyaan Business Systems Pvt. Ltd. All rights reserved.</p>
+                        <p>© {new Date().getFullYear()} Vivyaan Business Systems Private Limited. All rights reserved.</p>
                         <p>GSTIN: 09AAMCV3210G1ZD</p>
                     </div>
                 </div>

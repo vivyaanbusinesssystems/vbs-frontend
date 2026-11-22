@@ -1,6 +1,6 @@
 // One place for the company facts used in search-engine data (JSON-LD). Keep in step with the Footer and Contact page.
 export const SITE_URL = "https://www.vivyaanbusinesssystems.com";
-export const SITE_NAME = "Vivyaan Business Systems Pvt. Ltd.";
+export const SITE_NAME = "Vivyaan Business Systems Private Limited";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const LINKEDIN = "https://www.linkedin.com/company/vivyaan-business-systems-private-limited/";
 

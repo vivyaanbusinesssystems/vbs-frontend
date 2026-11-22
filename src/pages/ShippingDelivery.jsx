@@ -6,7 +6,7 @@ export default function ShippingDelivery() {
         {
             icon: PackageX,
             title: "1. Nature of Our Services",
-            content: "Vivyaan Business Systems Pvt. Ltd. provides recruitment, staffing, manpower and software services. These are service-based offerings. We do not sell or ship physical goods, so no shipping charges, couriers or tracking numbers are involved."
+            content: "Vivyaan Business Systems Private Limited provides recruitment, staffing, manpower and software services. These are service-based offerings. We do not sell or ship physical goods, so no shipping charges, couriers or tracking numbers are involved."
         },
         {
             icon: Truck,
@@ -44,7 +44,7 @@ export default function ShippingDelivery() {
     return (
         <LegalPage
             seoTitle="Shipping & Delivery Policy"
-            seoDescription="Shipping and delivery policy for the recruitment, staffing, manpower and software services of Vivyaan Business Systems Pvt. Ltd."
+            seoDescription="Shipping and delivery policy for the recruitment, staffing, manpower and software services of Vivyaan Business Systems Private Limited"
             seoUrl="https://www.vivyaanbusinesssystems.com/shipping-delivery-policy"
             title="Shipping & Delivery Policy"
             intro="We provide services, not physical products. Here is how our services are delivered to you."

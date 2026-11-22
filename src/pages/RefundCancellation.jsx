@@ -6,7 +6,7 @@ export default function RefundCancellation() {
         {
             icon: FileSignature,
             title: "1. Scope of this Policy",
-            content: "This Refund and Cancellation Policy applies to the recruitment, staffing, manpower and software services provided by Vivyaan Business Systems Pvt. Ltd. (\"Vivyaan\", \"we\", \"us\") to business clients, including our online ordering platform for restaurants. Our services are business-to-business (B2B) services, and fees are agreed in writing with each client through a proposal, service agreement, purchase order or invoice."
+            content: "This Refund and Cancellation Policy applies to the recruitment, staffing, manpower and software services provided by Vivyaan Business Systems Private Limited (\"Vivyaan\", \"we\", \"us\") to business clients, including our online ordering platform for restaurants. Our services are business-to-business (B2B) services, and fees are agreed in writing with each client through a proposal, service agreement, purchase order or invoice."
         },
         {
             icon: Receipt,
@@ -53,13 +53,18 @@ export default function RefundCancellation() {
             icon: Headphones,
             title: "7. How to Request a Refund or Cancellation",
             content: "To request a cancellation or report a payment issue, write to us at support@vivyaanbusinesssystems.com or call +91 91515 66767 (Monday to Friday, 10:00 AM to 5:00 PM IST). Please include your company name, the invoice or agreement reference, and the reason for your request so that we can review it promptly."
+        },
+        {
+            icon: FileSignature,
+            title: "8. Governing Law and Jurisdiction",
+            content: "This policy is governed by the laws of India. Subject to any rights you have under consumer protection law, the courts at Sultanpur, Uttar Pradesh have exclusive jurisdiction over any dispute arising from it."
         }
     ];
 
     return (
         <LegalPage
             seoTitle="Refund & Cancellation Policy"
-            seoDescription="Refund and cancellation policy for recruitment, staffing, manpower and software services from Vivyaan Business Systems Pvt. Ltd."
+            seoDescription="Refund and cancellation policy for recruitment, staffing, manpower and software services from Vivyaan Business Systems Private Limited"
             seoUrl="https://www.vivyaanbusinesssystems.com/refund-cancellation-policy"
             title="Refund & Cancellation Policy"
             intro="How cancellations, payments and refunds work for our business clients, explained clearly and fairly."
