@@ -74,8 +74,8 @@ export default function Terms() {
         },
         {
             icon: Scale,
-            title: "12. Governing Law and Jurisdiction",
-            content: "These terms are governed by the laws of India. Subject to any rights you have under consumer protection law, the courts at Sultanpur, Uttar Pradesh have exclusive jurisdiction over any dispute arising from them."
+            title: "12. Governing Law",
+            content: "These terms are governed by the laws of India."
         }
     ];
 

@@ -56,8 +56,8 @@ export default function RefundCancellation() {
         },
         {
             icon: FileSignature,
-            title: "8. Governing Law and Jurisdiction",
-            content: "This policy is governed by the laws of India. Subject to any rights you have under consumer protection law, the courts at Sultanpur, Uttar Pradesh have exclusive jurisdiction over any dispute arising from it."
+            title: "8. Governing Law",
+            content: "This policy is governed by the laws of India."
         }
     ];
 
