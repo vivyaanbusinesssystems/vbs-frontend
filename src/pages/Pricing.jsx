@@ -32,13 +32,15 @@ export default function Pricing() {
         {
             id: "partner",
             name: p.partner.name,
-            tagline: "No rent. Pay per order, with a small monthly minimum.",
+            // one statement for Partner everywhere (the app, the terms, this site, the proposal)
+            tagline: minimumRs > 0
+                ? `Pay ${rupees(p.partner.feeMinRs)}–${rupees(p.partner.feeMaxRs)} per order. If your fees in a month are below ${rupees(minimumRs)}, you pay only the difference.`
+                : `Pay ${rupees(p.partner.feeMinRs)}–${rupees(p.partner.feeMaxRs)} per order.`,
             price: `${rupees(p.partner.feeMinRs)} – ${rupees(p.partner.feeMaxRs)}`,
             unit: "per completed order",
             detail: "The fee depends on the order value and is taken from your prepaid order-fee wallet.",
             bullets: [
-                "No monthly rent: a small fee per completed order",
-                minimumRs > 0 && `Monthly minimum ${rupees(minimumRs)}: if a month's order fees are lower, the difference is taken from your wallet on the 1st of the next month`,
+                minimumRs > 0 && `If your fees in a month are below ${rupees(minimumRs)}, only the difference is taken from your wallet on the 1st of the next month`,
                 minimumRs > 0 && "Your first full month on Partner has no minimum",
                 firstTopupRs > 0 && `First wallet top-up at least ${rupees(firstTopupRs)}`,
                 "If the wallet runs out or a minimum is unpaid, new orders pause until you top up",
