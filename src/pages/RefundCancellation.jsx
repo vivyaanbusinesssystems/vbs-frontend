@@ -36,7 +36,7 @@ export default function RefundCancellation() {
             icon: Store,
             title: "5. Online Ordering Platform Payments",
             content: [
-                "For our online ordering platform, all payments made to Vivyaan are non-refundable. This covers plan fees, prepaid months, extra shops, order-fee wallet and SMS top-ups, per-order fees, and the one-time setup fee.",
+                "For our online ordering platform, all payments made to Vivyaan are non-refundable. This covers plan fees, prepaid months, extra shops, order-fee wallet and SMS top-ups, per-order fees, the Partner monthly minimum, and the one-time setup fee.",
                 "The only exceptions are a payment that was taken twice or by mistake, or a payment that was taken but not credited. These are returned as described below.",
                 "Customers of a shop pay the shop directly, not Vivyaan. Refunds for food or goods are therefore the responsibility of the shop, and not of Vivyaan."
             ]

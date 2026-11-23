@@ -298,7 +298,7 @@ export default function Pricing() {
                             <Info className="h-8 w-8 text-brand" />
                             <h3 className="mt-4 text-xl font-bold">When a Plan Ends</h3>
                             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                                You get a {p.graceDays}-day grace period, with notice by app and SMS. If you don't choose a plan, your shop moves automatically to the Partner plan and your website stays online.
+                                You get a {p.graceDays}-day grace period, with notice by app and SMS. If you don't choose a plan, your shop moves automatically to the Partner plan (per-order fees and the monthly minimum then apply) and your website stays online.
                             </p>
                         </div>
                     </Reveal>

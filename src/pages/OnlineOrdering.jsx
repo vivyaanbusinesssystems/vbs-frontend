@@ -172,7 +172,7 @@ export default function OnlineOrdering() {
                             Money from your customers goes straight to you, through your shop's own Razorpay account, as cash on delivery, or by UPI at the table. Vivyaan never receives or holds your customers' food payments.
                         </p>
                         <p className="mt-4 text-muted-foreground leading-relaxed">
-                            What you pay Vivyaan is for the software: your plan, per-order fees on the Partner plan, and prepaid SMS. See the <Link to="/pricing" className="text-brand font-semibold hover:underline">pricing page</Link> for details.
+                            What you pay Vivyaan is for the software: your plan, per-order fees and the monthly minimum on the Partner plan, and prepaid SMS. See the <Link to="/pricing" className="text-brand font-semibold hover:underline">pricing page</Link> for details.
                         </p>
                     </Reveal>
                     <Reveal direction="right" className="grid gap-4">

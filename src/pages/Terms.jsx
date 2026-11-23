@@ -34,7 +34,7 @@ export default function Terms() {
         {
             icon: CalendarClock,
             title: "5. When a Plan Ends",
-            content: "When a plan ends, the shop receives a 3-day grace period, with notice by app and SMS. If no plan is chosen in that time, the shop moves automatically to the Partner plan and its website stays online."
+            content: "When a plan ends, the shop receives a 3-day grace period, with notice by app and SMS. If no plan is chosen in that time, the shop moves automatically to the Partner plan (its per-order fees and monthly minimum then apply) and its website stays online."
         },
         {
             icon: Trash2,
