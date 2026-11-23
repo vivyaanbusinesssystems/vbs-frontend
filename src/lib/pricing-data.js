@@ -34,7 +34,8 @@ export const FALLBACK_PLANS = {
     gstPercent: 18,
     freeDays: 30,
     graceDays: 3,
-    partner: { name: "Partner", feeMinRs: 3, feeMaxRs: 15 },
+    // minimumRs: the Partner monthly minimum; firstTopupRs: the first order-fee wallet top-up is at least this
+    partner: { name: "Partner", feeMinRs: 3, feeMaxRs: 15, minimumRs: 999, firstTopupRs: 1000 },
     growth: { name: "Growth", priceRs: 2999 },
     pro: { name: "Pro", priceRs: 4999 },
     monthDiscounts: { 1: 0, 2: 0, 3: 5, 4: 0, 5: 0, 6: 10 },

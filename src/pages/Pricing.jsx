@@ -4,7 +4,7 @@ import { ArrowRight, Check, Minus, Info, Wallet, MessageSquare, Gift, Store } fr
 import SEO from "./SEO";
 import Reveal from "../components/Reveal";
 import { usePlans } from "../lib/usePlans";
-import { SETUP_FEE_STATEMENT, EVERY_PLAN_INCLUDES } from "../lib/pricing-data";
+import { SETUP_FEE_STATEMENT, EVERY_PLAN_INCLUDES, FALLBACK_PLANS } from "../lib/pricing-data";
 
 const PLAN_IDS = ["partner", "growth", "pro"];
 
@@ -24,19 +24,24 @@ export default function Pricing() {
         .map(([months, pct]) => `${months} months: save ${pct}%`)
         .join("  ·  ");
     const shopsIncluded = (p.includedBranches ?? 0) + 1;
+    // the Partner monthly minimum and first top-up (live from the platform; the built-in values until the platform sends them)
+    const minimumRs = p.partner.minimumRs ?? FALLBACK_PLANS.partner.minimumRs;
+    const firstTopupRs = p.partner.firstTopupRs ?? FALLBACK_PLANS.partner.firstTopupRs;
 
     const cards = [
         {
             id: "partner",
             name: p.partner.name,
-            tagline: "No monthly fee. Pay only when you get orders.",
+            tagline: "No rent. Pay per order, with a small monthly minimum.",
             price: `${rupees(p.partner.feeMinRs)} – ${rupees(p.partner.feeMaxRs)}`,
             unit: "per completed order",
             detail: "The fee depends on the order value and is taken from your prepaid order-fee wallet.",
             bullets: [
-                "No monthly plan fee",
-                "Fees are deducted from a prepaid wallet that you top up",
-                "If the wallet runs out, new orders pause until you top up",
+                "No monthly rent: a small fee per completed order",
+                minimumRs > 0 && `Monthly minimum ${rupees(minimumRs)}: if a month's order fees are lower, the difference is taken from your wallet on the 1st of the next month`,
+                minimumRs > 0 && "Your first full month on Partner has no minimum",
+                firstTopupRs > 0 && `First wallet top-up at least ${rupees(firstTopupRs)}`,
+                "If the wallet runs out or a minimum is unpaid, new orders pause until you top up",
                 `Riders: ${limitText(p.limits.riders.partner).toLowerCase()}`,
             ],
         },
@@ -284,7 +289,7 @@ export default function Pricing() {
                             <Wallet className="h-8 w-8 text-brand" />
                             <h3 className="mt-4 text-xl font-bold">Two Separate Wallets</h3>
                             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                                The Partner order-fee wallet pays the per-order fee on the Partner plan. If it runs out, new orders pause until you top up. The SMS wallet pays for customer login codes and messages. If it runs out, customers cannot receive login codes.
+                                The Partner order-fee wallet pays the per-order fee on the Partner plan, and the monthly minimum when a month's fees are lower. If it runs out, or a minimum is unpaid, new orders pause until you top up; the top-up clears what is owed first. The SMS wallet pays for customer login codes and messages. If it runs out, customers cannot receive login codes.
                             </p>
                         </div>
                     </Reveal>

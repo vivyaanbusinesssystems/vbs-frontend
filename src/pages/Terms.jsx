@@ -27,7 +27,7 @@ export default function Terms() {
             title: "4. Plans, Fees and Wallets",
             content: [
                 "Plans and per-order fees are published on our Pricing page, in Indian Rupees, with GST extra. SMS credits can be topped up in any amount the shop chooses. Monthly plans are paid in advance. A one-time setup fee applies when a shop joins. It is quoted in writing before the shop commits, billed separately by invoice (not through this website), and is non-refundable.",
-                "The Partner plan uses a prepaid order-fee wallet and the SMS service uses a separate prepaid SMS wallet. If the order-fee wallet is empty, new orders cannot be taken until it is topped up. If the SMS wallet is empty, customers cannot receive login codes.",
+                "The Partner plan uses a prepaid order-fee wallet and the SMS service uses a separate prepaid SMS wallet. The Partner plan has a monthly minimum shown on our Pricing page: if the order fees in a calendar month are less than the minimum, the difference is taken from the order-fee wallet on the 1st of the next month (part months are counted proportionally, and a shop's first full month on Partner has no minimum). The first top-up of the order-fee wallet must be at least the amount shown on our Pricing page. If the order-fee wallet is empty, or a monthly minimum is unpaid, new orders cannot be taken until it is topped up. If the SMS wallet is empty, customers cannot receive login codes.",
                 "Refunds are governed by our Refund & Cancellation Policy."
             ]
         },
