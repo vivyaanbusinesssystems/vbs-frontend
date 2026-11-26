@@ -19,6 +19,7 @@ export default function Terms() {
             content: [
                 "The online ordering platform is operated and managed by Vivyaan. Vivyaan Business Systems Private Limited is the business and compliance owner of the platform and uses technology provided by an independent developer.",
                 "Vivyaan provides software. It is not an e-commerce marketplace, a payment aggregator, or a food business operator. Vivyaan does not sell food, does not employ riders, and does not receive, hold or settle customers' payments.",
+                "Vivyaan does receive the fees that shop owners pay to Vivyaan itself: plan fees, SMS top-ups and order-fee wallet recharges. Shop owners pay these online inside the app through Razorpay, our payment partner, and receive a tax invoice for each payment.",
                 "Each shop owner is responsible for their own licences and registrations (such as FSSAI), taxes, customer disputes and refunds. Customers pay the shop directly, through the shop's own payment account, by cash on delivery, or by UPI at the table."
             ]
         },
@@ -86,7 +87,7 @@ export default function Terms() {
             seoUrl="https://www.vivyaanbusinesssystems.com/terms-and-conditions"
             title="Terms & Conditions"
             intro="Please read these terms carefully before using our website and services. They explain your rights, your responsibilities, and how our services work."
-            updated="17 November 2026"
+            updated="26 November 2026"
             sections={sections}
         />
     );

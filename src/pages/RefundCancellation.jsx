@@ -6,7 +6,7 @@ export default function RefundCancellation() {
         {
             icon: FileSignature,
             title: "1. Scope of this Policy",
-            content: "This Refund and Cancellation Policy applies to the recruitment, staffing, manpower and software services provided by Vivyaan Business Systems Private Limited (\"Vivyaan\", \"we\", \"us\") to business clients, including our online ordering platform for restaurants. Our services are business-to-business (B2B) services, and fees are agreed in writing with each client through a proposal, service agreement, purchase order or invoice."
+            content: "This Refund and Cancellation Policy applies to the recruitment, staffing, manpower and software services provided by Vivyaan Business Systems Private Limited (\"Vivyaan\", \"we\", \"us\") to business clients, including our online ordering platform for restaurants. Our services are business-to-business (B2B) services, and fees are agreed in writing with each client through a proposal, service agreement, purchase order or invoice. For our online ordering platform, the plans and fees are those published on our Pricing page, and shop owners pay them online through Razorpay."
         },
         {
             icon: Receipt,
@@ -38,6 +38,7 @@ export default function RefundCancellation() {
             content: [
                 "For our online ordering platform, all payments made to Vivyaan are non-refundable. This covers plan fees, prepaid months, extra shops, order-fee wallet and SMS top-ups, per-order fees, the Partner monthly minimum, and the one-time setup fee.",
                 "The only exceptions are a payment that was taken twice or by mistake, or a payment that was taken but not credited. These are returned as described below.",
+                "Plans are prepaid and never renew or charge you automatically. To stop a plan, simply do not renew it when it ends; months already paid for are not refunded. When a plan ends, the shop gets a 3-day grace period and then moves to the Partner plan, where only per-order fees and the monthly minimum apply. To close your shop completely, write to support@vivyaanbusinesssystems.com and we will close it; any balance left in your wallets is not refundable.",
                 "Customers of a shop pay the shop directly, not Vivyaan. Refunds for food or goods are therefore the responsibility of the shop, and not of Vivyaan."
             ]
         },
@@ -68,7 +69,7 @@ export default function RefundCancellation() {
             seoUrl="https://www.vivyaanbusinesssystems.com/refund-cancellation-policy"
             title="Refund & Cancellation Policy"
             intro="How cancellations, payments and refunds work for our business clients, explained clearly and fairly."
-            updated="17 November 2026"
+            updated="26 November 2026"
             sections={sections}
         />
     );
