@@ -24,7 +24,7 @@ export const organizationSchema = {
     logo: `${SITE_URL}/apple-touch-icon.png`,
     image: OG_IMAGE,
     description:
-        "Recruitment, staffing, manpower and software services for businesses across India, including online ordering software for restaurants.",
+        "Recruitment, staffing, manpower and software services for businesses across India, including online ordering software for shops.",
     telephone: "+91-9151566767",
     email: "support@vivyaanbusinesssystems.com",
     taxID: "09AAMCV3210G1ZD",

@@ -6,7 +6,7 @@ export default function RefundCancellation() {
         {
             icon: FileSignature,
             title: "1. Scope of this Policy",
-            content: "This Refund and Cancellation Policy applies to the recruitment, staffing, manpower and software services provided by Vivyaan Business Systems Private Limited (\"Vivyaan\", \"we\", \"us\") to business clients, including our online ordering platform for restaurants. Our services are business-to-business (B2B) services, and fees are agreed in writing with each client through a proposal, service agreement, purchase order or invoice. For our online ordering platform, the plans and fees are those published on our Pricing page, and shop owners pay them online through Razorpay."
+            content: "This Refund and Cancellation Policy applies to the recruitment, staffing, manpower and software services provided by Vivyaan Business Systems Private Limited (\"Vivyaan\", \"we\", \"us\") to business clients, including our online ordering platform for shops. Our services are business-to-business (B2B) services, and fees are agreed in writing with each client through a proposal, service agreement, purchase order or invoice. For our online ordering platform, the plans and fees are those published on our Pricing page, and shop owners pay them online through Razorpay. Online payments on this website are only for our software plans and wallet top-ups. Recruitment, staffing and manpower services are billed separately by invoice."
         },
         {
             icon: Receipt,

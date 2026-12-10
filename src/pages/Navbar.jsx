@@ -19,7 +19,7 @@ const NAV = [
     { to: "/", label: "Home", icon: Home },
     { to: "/industries", label: "Industries", icon: Building2 },
     { to: "/services", label: "Services", mega: true, icon: Layers },
-    { to: "/pricing", label: "Restaurant Software", icon: Store },
+    { to: "/pricing", label: "Shop Software", icon: Store },
     { to: "/about", label: "About Us", icon: Info },
     { to: "/contact", label: "Contact Us", icon: Phone },
 ];

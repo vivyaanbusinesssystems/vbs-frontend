@@ -11,6 +11,16 @@ const DOCS = {
     privacy: { key: "privacy", label: "Privacy Policy for Customers" },
 };
 
+// The 4 kinds of shop (as on the Pricing page): each chip jumps to the part of the document for that kind (the first id found)
+const KIND_CHIPS = [
+    { label: "Food & Restaurants", ids: ["for-food-shops-and-restaurants"] },
+    { label: "Quick commerce", ids: ["for-shops-selling-goods"] },
+    { label: "E-commerce", ids: ["for-shops-selling-goods", "where-the-shop-offers-them", "where-you-offer-them"] },
+    { label: "Wholesale", ids: ["for-trade-buyers-wholesale", "for-wholesale"] },
+];
+// a short labelled line inside a section ("For wholesale") also gets an id, so a chip can jump to it
+const isLabel = (t) => t.length < 60 && /^(For|Where) /.test(t);
+
 const API = String(import.meta.env.VITE_SAAS_API_URL || "").replace(/\/+$/, "");
 
 // "5. Cancellation and refund policy" -> "cancellation-and-refund-policy" (same rule as the platform, so section links match)
@@ -84,6 +94,9 @@ export default function PlatformLegal() {
     const current = state.doc === doc ? state : { status: API ? "loading" : "error", data: null };
     const status = !API && current.status !== "ready" ? "error" : current.status;
     const blocks = status === "ready" ? parseBody(current.data.body) : [];
+    const ids = new Set(blocks.filter((b) => b.type === "h" || (b.type === "p" && isLabel(b.text))).map((b) => slugOf(b.text)));
+    const chips = KIND_CHIPS.map((c) => ({ ...c, id: c.ids.find((x) => ids.has(x)) })).filter((c) => c.id);
+    const jump = (id) => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); window.history.replaceState(null, "", `#${id}`); } };
 
     return (
         <div className="animate-page-in pb-20 lg:pb-12">
@@ -115,6 +128,18 @@ export default function PlatformLegal() {
                             </Link>
                         ))}
                     </div>
+
+                    {chips.length > 0 && (
+                        <div className="mb-6 flex flex-wrap items-center justify-center gap-2 text-xs">
+                            <span className="font-bold uppercase tracking-wider text-muted-foreground">Your kind of shop:</span>
+                            {chips.map((c) => (
+                                <button key={c.label} type="button" onClick={() => jump(c.id)}
+                                    className="rounded-full border border-border bg-card px-3 py-1 font-semibold hover:border-brand hover:text-brand transition">
+                                    {c.label}
+                                </button>
+                            ))}
+                        </div>
+                    )}
 
                     <div className="rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-card">
                         {status === "loading" && (
@@ -151,6 +176,7 @@ export default function PlatformLegal() {
                                     if (b.type === "h") return <h2 key={i} id={slugOf(b.text)} className="mt-8 mb-3 text-xl font-bold text-foreground scroll-mt-28 first:mt-0">{b.text}</h2>;
                                     if (b.type === "ul") return <ul key={i} className="my-3 list-disc space-y-1.5 pl-6 marker:text-brand">{b.items.map((t, j) => <li key={j}>{t}</li>)}</ul>;
                                     if (b.type === "ol") return <ol key={i} className="my-3 list-decimal space-y-1.5 pl-6 marker:text-brand">{b.items.map((t, j) => <li key={j}>{t}</li>)}</ol>;
+                                    if (isLabel(b.text)) return <p key={i} id={slugOf(b.text)} className="mt-5 mb-2 font-semibold text-foreground scroll-mt-28">{b.text}</p>;
                                     return <p key={i} className="my-3">{b.text}</p>;
                                 })}
                             </article>

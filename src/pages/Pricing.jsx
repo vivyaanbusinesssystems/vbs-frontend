@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Check, Minus, Info, Wallet, MessageSquare, Gift, Store } from "lucide-react";
 import SEO from "./SEO";
 import Reveal from "../components/Reveal";
 import { usePlans } from "../lib/usePlans";
-import { SETUP_FEE_STATEMENT, EVERY_PLAN_INCLUDES, FALLBACK_PLANS } from "../lib/pricing-data";
+import { SETUP_FEE_STATEMENT, EVERY_PLAN_INCLUDES, FALLBACK_PLANS, viewFor } from "../lib/pricing-data";
 
 const PLAN_IDS = ["partner", "growth", "pro"];
 
@@ -14,6 +14,9 @@ const limitText = (v) => (v === null ? "Unlimited" : v === 0 ? "None" : `Up to $
 
 export default function Pricing() {
     const { plans: p } = usePlans();
+    const [pick, setPick] = useState({ group: "restaurant", sub: "" });
+    const v = viewFor(p, pick.group, pick.sub);   // the chip's prices and features
+    const groups = Array.isArray(p.groups) && p.groups.length ? p.groups : FALLBACK_PLANS.groups;
 
     useEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -25,7 +28,7 @@ export default function Pricing() {
         .join("  ·  ");
     const shopsIncluded = (p.includedBranches ?? 0) + 1;
     // the Partner monthly minimum and first top-up (live from the platform; the built-in values until the platform sends them)
-    const minimumRs = p.partner.minimumRs ?? FALLBACK_PLANS.partner.minimumRs;
+    const minimumRs = v.partner.minimumRs ?? FALLBACK_PLANS.partner.minimumRs;
     const firstTopupRs = p.partner.firstTopupRs ?? FALLBACK_PLANS.partner.firstTopupRs;
 
     const cards = [
@@ -34,9 +37,9 @@ export default function Pricing() {
             name: p.partner.name,
             // one statement for Partner everywhere (the app, the terms, this site, the proposal)
             tagline: minimumRs > 0
-                ? `Pay ${rupees(p.partner.feeMinRs)}–${rupees(p.partner.feeMaxRs)} per order. If your fees in a month are below ${rupees(minimumRs)}, you pay only the difference.`
-                : `Pay ${rupees(p.partner.feeMinRs)}–${rupees(p.partner.feeMaxRs)} per order.`,
-            price: `${rupees(p.partner.feeMinRs)} – ${rupees(p.partner.feeMaxRs)}`,
+                ? `Pay ${rupees(v.partner.feeMinRs)}–${rupees(v.partner.feeMaxRs)} per order. If your fees in a month are below ${rupees(minimumRs)}, you pay only the difference.`
+                : `Pay ${rupees(v.partner.feeMinRs)}–${rupees(v.partner.feeMaxRs)} per order.`,
+            price: `${rupees(v.partner.feeMinRs)} – ${rupees(v.partner.feeMaxRs)}`,
             unit: "per completed order",
             detail: "The fee depends on the order value and is taken from your prepaid order-fee wallet.",
             bullets: [
@@ -51,7 +54,7 @@ export default function Pricing() {
             id: "growth",
             name: p.growth.name,
             tagline: "A fixed monthly plan for shops with steady orders.",
-            price: rupees(p.growth.priceRs),
+            price: rupees(v.growthRs),
             unit: "per month + GST",
             detail: "Paid in advance for 1 to 6 months.",
             featured: true,
@@ -59,14 +62,14 @@ export default function Pricing() {
                 discounts && `Pay for more months and save: ${discounts}`,
                 p.freeDays > 0 && `${p.freeDays}-day free period for every new shop`,
                 `Riders: ${limitText(p.limits.riders.growth).toLowerCase()}`,
-                `Kitchen and waiter logins: ${limitText(p.limits.staff.growth).toLowerCase()}`,
+                v.showStaff && `Kitchen and waiter logins: ${limitText(p.limits.staff.growth).toLowerCase()}`,
             ],
         },
         {
             id: "pro",
             name: p.pro.name,
             tagline: "For growing businesses with more than one shop.",
-            price: rupees(p.pro.priceRs),
+            price: rupees(v.proRs),
             unit: "per month + GST",
             detail: "Paid in advance for 1 to 6 months.",
             bullets: [
@@ -74,20 +77,20 @@ export default function Pricing() {
                 p.freeDays > 0 && `${p.freeDays}-day free period for every new shop`,
                 `${shopsIncluded} shops included; each extra shop ${rupees(p.branchAddonRs)} per month`,
                 `Riders: ${limitText(p.limits.riders.pro).toLowerCase()}`,
-                `Kitchen and waiter logins: ${limitText(p.limits.staff.pro).toLowerCase()}`,
+                v.showStaff && `Kitchen and waiter logins: ${limitText(p.limits.staff.pro).toLowerCase()}`,
             ],
         },
     ];
 
     // comparison rows: the two numeric limits first, then every plan feature (kitchen/waiter logins are shown as a number instead)
-    const featureRows = p.features.filter((f) => f.key !== "staffLogins");
+    const featureRows = v.features.filter((f) => f.key !== "staffLogins");
     const hasCustomDomain = featureRows.some((f) => f.key === "customDomain");
 
     return (
         <div className="animate-page-in pb-20 lg:pb-0">
             <SEO
                 title="Pricing"
-                description="Simple, public pricing for Vivyaan's online ordering software for restaurants. Partner, Growth and Pro plans, in rupees, GST extra."
+                description="Simple, public pricing for Vivyaan's online ordering software for shops: food and restaurants, quick commerce, e-commerce and wholesale. Partner, Growth and Pro plans, in rupees, GST extra."
                 url="https://www.vivyaanbusinesssystems.com/pricing"
             />
 
@@ -99,7 +102,7 @@ export default function Pricing() {
                         Simple, <span className="text-gradient-brand">Transparent</span> Pricing
                     </h1>
                     <p className="animate-fade-up [animation-delay:200ms] mt-5 text-lg text-muted-foreground">
-                        For our online ordering software for restaurants. Choose a plan that fits how your restaurant works.
+                        For our online ordering software for shops. Pick your kind of shop, then choose a plan that fits how it works.
                     </p>
                     <p className="animate-fade-up [animation-delay:300ms] mt-3 text-sm text-muted-foreground/80">
                         All prices are in Indian Rupees (INR). GST ({p.gstPercent}%) is added extra.
@@ -109,6 +112,30 @@ export default function Pricing() {
 
             {/* Plan cards */}
             <section className="py-16 lg:py-24">
+                <div className="container-page mb-10">
+                    <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Your kind of shop</p>
+                    <div className="mt-3 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Kind of shop">
+                        {groups.map((g) => (
+                            <button key={g.id} type="button" role="tab" aria-selected={v.group.id === g.id}
+                                onClick={() => setPick({ group: g.id, sub: "" })}
+                                className={`rounded-full px-5 py-2 text-sm font-bold transition-all ${v.group.id === g.id ? "gradient-brand text-brand-foreground shadow-elegant" : "border border-border bg-card hover:border-brand hover:text-brand"}`}>
+                                {g.label}
+                            </button>
+                        ))}
+                    </div>
+                    {v.group.hint && <p className="mt-3 text-center text-sm text-muted-foreground">{v.group.hint}</p>}
+                    {v.group.subs.length > 1 && (
+                        <div className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Category">
+                            {v.group.subs.map((x) => (
+                                <button key={x.id} type="button" aria-pressed={v.sub.id === x.id}
+                                    onClick={() => setPick({ group: v.group.id, sub: x.id })}
+                                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${v.sub.id === x.id ? "bg-brand-soft text-brand ring-1 ring-brand/40" : "border border-border bg-card text-foreground/70 hover:border-brand hover:text-brand"}`}>
+                                    {x.label}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </div>
                 <div className="container-page grid gap-6 lg:grid-cols-3 items-stretch">
                     {cards.map((plan, i) => (
                         <Reveal key={plan.id} delay={i * 100} className="h-full">
@@ -189,12 +216,14 @@ export default function Pricing() {
                                             <td key={id} className="px-5 py-3.5 text-center text-muted-foreground">{limitText(p.limits.riders[id])}</td>
                                         ))}
                                     </tr>
-                                    <tr className="hover:bg-surface/60">
-                                        <td className="px-5 py-3.5 font-medium">Kitchen and waiter logins</td>
-                                        {PLAN_IDS.map((id) => (
-                                            <td key={id} className="px-5 py-3.5 text-center text-muted-foreground">{limitText(p.limits.staff[id])}</td>
-                                        ))}
-                                    </tr>
+                                    {v.showStaff && (
+                                        <tr className="hover:bg-surface/60">
+                                            <td className="px-5 py-3.5 font-medium">Kitchen and waiter logins</td>
+                                            {PLAN_IDS.map((id) => (
+                                                <td key={id} className="px-5 py-3.5 text-center text-muted-foreground">{limitText(p.limits.staff[id])}</td>
+                                            ))}
+                                        </tr>
+                                    )}
                                     {featureRows.map((f) => (
                                         <tr key={f.key} className="hover:bg-surface/60">
                                             <td className="px-5 py-3.5 font-medium">{f.label}</td>
@@ -227,12 +256,15 @@ export default function Pricing() {
                         <div className="rounded-3xl border border-border bg-card p-8">
                             <h3 className="text-lg font-bold">Included in every plan</h3>
                             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                                {EVERY_PLAN_INCLUDES.map((t) => (
-                                    <li key={t} className="flex gap-3 text-sm text-foreground/80">
-                                        <Check className="h-5 w-5 shrink-0 text-brand" />
-                                        <span>{t}</span>
-                                    </li>
-                                ))}
+                                {EVERY_PLAN_INCLUDES.filter((t) => typeof t === "string" || !t.foodOnly || v.food).map((t) => {
+                                    const text = typeof t === "string" ? t : t.text;
+                                    return (
+                                        <li key={text} className="flex gap-3 text-sm text-foreground/80">
+                                            <Check className="h-5 w-5 shrink-0 text-brand" />
+                                            <span>{text}</span>
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         </div>
                     </Reveal>
@@ -307,6 +339,9 @@ export default function Pricing() {
                 </div>
                 <Reveal className="container-page mt-10 text-center">
                     <p className="text-sm text-muted-foreground">
+                        Online payments on this website are only for our software plans and wallet top-ups. Recruitment, staffing and manpower services are billed separately by invoice.
+                    </p>
+                    <p className="mt-2 text-sm text-muted-foreground">
                         Payments to Vivyaan are covered by our{" "}
                         <Link to="/refund-cancellation-policy" className="text-brand font-semibold hover:underline">Refund &amp; Cancellation Policy</Link>.
                         {" "}Questions? <Link to="/contact" className="text-brand font-semibold hover:underline">Contact us</Link>.

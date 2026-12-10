@@ -362,7 +362,7 @@ function PlatformSpotlight() {
                                     <Store className="h-3.5 w-3.5" /> SaaS Platform
                                 </span>
                                 <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
-                                    Online ordering software for restaurants
+                                    Online ordering software for shops
                                 </h2>
                                 <p className="mt-5 text-lg text-brand-foreground/80 leading-relaxed">
                                     Give every shop its own ordering website and mobile app, and run orders, riders, money and reports from one place. We provide the software on a monthly plan or prepaid wallet; you keep the profits.

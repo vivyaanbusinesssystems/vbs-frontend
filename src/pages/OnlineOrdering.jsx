@@ -12,7 +12,7 @@ const FEATURES = [
     {
         icon: Globe,
         title: "Your Own Ordering Website",
-        copy: "Every shop gets its own customer ordering website, so customers can browse your menu and order online in a few taps.",
+        copy: "Every shop gets its own customer ordering website, so customers can browse your menu or catalogue and order online in a few taps.",
     },
     {
         icon: Smartphone,
@@ -22,7 +22,7 @@ const FEATURES = [
     {
         icon: LayoutDashboard,
         title: "Owner Panel",
-        copy: "Manage orders, your menu, riders, money and reports from one simple panel.",
+        copy: "Manage orders, your menu or catalogue, riders, money and reports from one simple panel.",
     },
     {
         icon: Bike,
@@ -31,7 +31,7 @@ const FEATURES = [
     },
     {
         icon: ChefHat,
-        title: "Kitchen & Waiter Panels",
+        title: "Kitchen & Waiter Panels (food shops)",
         copy: "Orders reach your kitchen and floor staff instantly, so service stays quick and organised.",
     },
     {
@@ -43,15 +43,15 @@ const FEATURES = [
 
 const STEPS = [
     { icon: ClipboardList, title: "Join", copy: "Tell us about your shop and choose the plan that fits you." },
-    { icon: UtensilsCrossed, title: "Set Up Your Menu", copy: "Add your items, prices and photos from the owner panel." },
+    { icon: UtensilsCrossed, title: "Set Up Your Menu or Catalogue", copy: "Add your items, prices and photos from the owner panel." },
     { icon: Share2, title: "Share Your Shop Site", copy: "Your shop gets its own website address that you can share with customers." },
-    { icon: ShoppingBag, title: "Receive Orders", copy: "Orders arrive in your panel, ready for your kitchen, staff and riders." },
+    { icon: ShoppingBag, title: "Receive Orders", copy: "Orders arrive in your panel, ready for your kitchen or packing staff and riders." },
 ];
 
 const PAYMENT_WAYS = [
     { icon: Wallet, title: "Online payment", copy: "Customers pay through your shop's own Razorpay account." },
     { icon: Banknote, title: "Cash on delivery", copy: "Collect cash at the door as you do today." },
-    { icon: QrCode, title: "UPI at the table", copy: "Dine-in guests can pay by UPI at the table." },
+    { icon: QrCode, title: "UPI at the table", copy: "At restaurants, dine-in guests can pay by UPI at the table." },
 ];
 
 export default function OnlineOrdering() {
@@ -62,15 +62,15 @@ export default function OnlineOrdering() {
     return (
         <div className="animate-page-in pb-20 lg:pb-0">
             <SEO
-                title="Online Ordering Software for Restaurants"
-                description="Online ordering software (SaaS) for restaurants: a customer ordering website and mobile app, owner panel, rider app, kitchen and waiter panels, and notifications."
+                title="Online Ordering Software for Shops"
+                description="Online ordering software (SaaS) for shops (food and restaurants, quick commerce, e-commerce and wholesale): a customer ordering website and mobile app, owner panel, rider app, kitchen and waiter panels for food shops, and notifications."
                 url="https://www.vivyaanbusinesssystems.com/online-ordering-software"
                 jsonLd={{
                     "@context": "https://schema.org",
                     "@type": "SoftwareApplication",
-                    name: "Online ordering software for restaurants",
+                    name: "Online ordering software for shops",
                     description:
-                        "Online ordering software (SaaS) for restaurants: a customer ordering website and mobile app, owner panel, rider app, kitchen and waiter panels, and notifications.",
+                        "Online ordering software (SaaS) for shops (food and restaurants, quick commerce, e-commerce and wholesale): a customer ordering website and mobile app, owner panel, rider app, kitchen and waiter panels for food shops, and notifications.",
                     applicationCategory: "BusinessApplication",
                     operatingSystem: "Web, Android",
                     url: "https://www.vivyaanbusinesssystems.com/online-ordering-software",
@@ -88,10 +88,10 @@ export default function OnlineOrdering() {
                     </span>
                     <h1 className="animate-fade-up [animation-delay:100ms] mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05]">
                         Online ordering software for{" "}
-                        <span className="text-gradient-brand">restaurants</span>
+                        <span className="text-gradient-brand">shops</span>
                     </h1>
                     <p className="animate-fade-up [animation-delay:200ms] mt-6 text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                        Vivyaan Business Systems provides online ordering software (SaaS) that gives every shop its own customer ordering website and mobile app, plus the tools to run orders, menu, riders, money and reports. We provide the software; you keep the profits.
+                        Vivyaan Business Systems provides online ordering software (SaaS) that gives every shop its own customer ordering website and mobile app, plus the tools to run orders, menu or catalogue, riders, money and reports. We provide the software; you keep the profits.
                     </p>
                     <div className="animate-fade-up [animation-delay:300ms] mt-8 flex flex-wrap justify-center gap-3">
                         <Link
@@ -169,7 +169,7 @@ export default function OnlineOrdering() {
                         <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">How Payments Work</p>
                         <h2 className="mt-3 text-3xl sm:text-4xl font-bold leading-tight">Customers Pay Your Shop Directly</h2>
                         <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-                            Money from your customers goes straight to you, through your shop's own Razorpay account, as cash on delivery, or by UPI at the table. Vivyaan never receives or holds your customers' food payments.
+                            Money from your customers goes straight to you, through your shop's own Razorpay account, as cash on delivery, or by UPI at the table. Vivyaan never receives or holds your customers' payments.
                         </p>
                         <p className="mt-4 text-muted-foreground leading-relaxed">
                             What you pay Vivyaan is for the software: your plan, per-order fees and the monthly minimum on the Partner plan, and prepaid SMS. See the <Link to="/pricing" className="text-brand font-semibold hover:underline">pricing page</Link> for details.
@@ -207,9 +207,9 @@ export default function OnlineOrdering() {
                             </div>
                             <ul className="space-y-3 text-muted-foreground leading-relaxed">
                                 {[
-                                    "Vivyaan provides software. It is not a marketplace, a payment aggregator, or a food business.",
-                                    "Vivyaan does not sell food, employ riders, or receive, hold or settle customers' payments.",
-                                    "Each shop is responsible for its own food licences (such as FSSAI), taxes, customer disputes and refunds.",
+                                    "Vivyaan provides software. It is not a marketplace, a payment aggregator, or a food business operator.",
+                                    "Vivyaan does not sell food or goods, employ riders, or receive, hold or settle customers' payments.",
+                                    "Each shop is responsible for its own licences (such as FSSAI for food), product details, taxes, customer disputes, returns and refunds.",
                                     "Each shop's website belongs to that shop, and each shop's mobile app is published under the shop's own Google Play account.",
                                 ].map((t) => (
                                     <li key={t} className="flex gap-3">
