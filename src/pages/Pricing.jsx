@@ -14,7 +14,7 @@ const limitText = (v) => (v === null ? "Unlimited" : v === 0 ? "None" : `Up to $
 
 export default function Pricing() {
     const { plans: p } = usePlans();
-    const [pick, setPick] = useState({ group: "restaurant", sub: "" });
+    const [pick, setPick] = useState({ group: "", sub: "" });   // "" = the first chip (viewFor falls back to it)
     const v = viewFor(p, pick.group, pick.sub);   // the chip's prices and features
     const groups = Array.isArray(p.groups) && p.groups.length ? p.groups : FALLBACK_PLANS.groups;
 
