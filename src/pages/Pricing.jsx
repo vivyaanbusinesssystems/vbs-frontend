@@ -31,6 +31,15 @@ export default function Pricing() {
     const minimumRs = v.partner.minimumRs ?? FALLBACK_PLANS.partner.minimumRs;
     const firstTopupRs = p.partner.firstTopupRs ?? FALLBACK_PLANS.partner.firstTopupRs;
 
+    // what each box lists: the basics every plan has, then the features of this shop type that the plan adds (same list as the table below)
+    const basics = EVERY_PLAN_INCLUDES.filter((t) => typeof t === "string" || !t.foodOnly || v.food).map((t) => (typeof t === "string" ? t : t.text));
+    const adds = (plan, before) => v.features
+        .filter((f) => f.key !== "staffLogins" && f.plans.includes(plan) && !(before && f.plans.includes(before)))
+        .map((f) => f.label);
+    const partnerAdds = adds("partner");
+    const growthAdds = adds("growth", "partner");
+    const proAdds = adds("pro", "growth");
+
     const cards = [
         {
             id: "partner",
@@ -48,6 +57,9 @@ export default function Pricing() {
                 firstTopupRs > 0 && `First wallet top-up at least ${rupees(firstTopupRs)}`,
                 "If the wallet runs out or a minimum is unpaid, new orders pause until you top up",
                 `Riders: ${limitText(p.limits.riders.partner).toLowerCase()}`,
+                v.showStaff && `Kitchen and waiter logins: ${limitText(p.limits.staff.partner).toLowerCase()}`,
+                ...basics,
+                ...partnerAdds,
             ],
         },
         {
@@ -63,6 +75,8 @@ export default function Pricing() {
                 p.freeDays > 0 && `${p.freeDays}-day free period for every new shop`,
                 `Riders: ${limitText(p.limits.riders.growth).toLowerCase()}`,
                 v.showStaff && `Kitchen and waiter logins: ${limitText(p.limits.staff.growth).toLowerCase()}`,
+                growthAdds.length > 0 && `Everything in ${p.partner.name}, plus:`,
+                ...growthAdds,
             ],
         },
         {
@@ -78,6 +92,8 @@ export default function Pricing() {
                 `${shopsIncluded} shops included; each extra shop ${rupees(p.branchAddonRs)} per month`,
                 `Riders: ${limitText(p.limits.riders.pro).toLowerCase()}`,
                 v.showStaff && `Kitchen and waiter logins: ${limitText(p.limits.staff.pro).toLowerCase()}`,
+                proAdds.length > 0 && `Everything in ${p.growth.name}, plus:`,
+                ...proAdds,
             ],
         },
     ];

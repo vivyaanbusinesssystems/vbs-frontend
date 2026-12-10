@@ -77,21 +77,6 @@ export const FALLBACK_PLANS = {
                     "id": "grocery",
                     "label": "Grocery",
                     "priceKind": "grocery"
-                },
-                {
-                    "id": "beauty",
-                    "label": "Beauty and personal care",
-                    "priceKind": "beauty"
-                },
-                {
-                    "id": "stationery",
-                    "label": "Stationery",
-                    "priceKind": "stationery"
-                },
-                {
-                    "id": "gifts",
-                    "label": "Gifts",
-                    "priceKind": "gifts"
                 }
             ]
         },
