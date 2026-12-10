@@ -19,9 +19,9 @@ const NAV = [
     { to: "/", label: "Home", icon: Home },
     { to: "/industries", label: "Industries", icon: Building2 },
     { to: "/services", label: "Services", mega: true, icon: Layers },
-    { to: "/pricing", label: "Shop Software", icon: Store },
-    { to: "/about", label: "About Us", icon: Info },
-    { to: "/contact", label: "Contact Us", icon: Phone },
+    { to: "/pricing", label: "Shop Software", short: "Shop", icon: Store },
+    { to: "/about", label: "About Us", short: "About", icon: Info },
+    { to: "/contact", label: "Contact Us", short: "Contact", icon: Phone },
 ];
 
 export default function Navbar() {
@@ -115,7 +115,10 @@ export default function Navbar() {
                 </div>
             </header>
 
-            <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 flex h-16 items-center justify-around border-t border-border bg-background/95 backdrop-blur-xl px-2 pb-safe shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.1)]">
+            <nav
+                className="lg:hidden fixed bottom-0 inset-x-0 z-50 flex items-stretch border-t border-border bg-background/95 backdrop-blur-xl px-1 shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.1)]"
+                style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+            >
                 {NAV.map((item) => {
                     const Icon = item.icon;
                     const isActive = location.pathname === item.to || (item.to !== '/' && location.pathname.startsWith(item.to));
@@ -124,19 +127,23 @@ export default function Navbar() {
                         <Link
                             key={item.to}
                             to={item.to}
+                            aria-label={item.label}
                             className={cn(
-                                "flex flex-col items-center justify-center gap-1 w-full h-full transition-colors duration-200",
+                                "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 h-16 transition-colors duration-200",
                                 isActive ? "text-brand" : "text-muted-foreground hover:text-foreground"
                             )}
                         >
+                            {isActive && (
+                                <span aria-hidden="true" className="absolute top-0 h-0.5 w-8 rounded-full gradient-brand" />
+                            )}
                             <Icon
                                 className={cn(
                                     "h-5 w-5 transition-transform duration-200",
                                     isActive ? "scale-110 stroke-[2.5px]" : "stroke-2"
                                 )}
                             />
-                            <span className="text-[10px] font-medium leading-none tracking-tight">
-                                {item.label}
+                            <span className="whitespace-nowrap text-[11px] font-medium leading-tight tracking-tight">
+                                {item.short ?? item.label}
                             </span>
                         </Link>
                     );

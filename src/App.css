@@ -124,6 +124,13 @@
         scroll-behavior: smooth;
     }
 
+    /* Slide-in animations (Reveal left/right) start off-screen; clip them so the page never
+       becomes wider than the phone screen. "clip" (not "hidden") keeps the sticky header working. */
+    html,
+    body {
+        overflow-x: clip;
+    }
+
     body {
         background-color: var(--color-background);
         color: var(--color-foreground);
