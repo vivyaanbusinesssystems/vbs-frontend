@@ -784,7 +784,7 @@ export function viewFor(plans, groupId, subId) {
     const group = groups.find((g) => g.id === groupId) || groups[0];
     const sub = group.subs.find((x) => x.id === subId) || group.subs[0];
     const price = (plans.prices && sub && plans.prices[sub.priceKind]) || null;
-    const set = plans.sets && plans.sets[group.set];
+    const set = (plans.sets || FALLBACK_PLANS.sets)[group.set];
     return {
         group, sub,
         growthRs: price ? price.growthRs : plans.growth.priceRs,

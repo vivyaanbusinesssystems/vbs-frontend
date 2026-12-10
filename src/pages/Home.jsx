@@ -345,8 +345,8 @@ function PlatformSpotlight() {
     const points = [
         { icon: Globe, label: "Ordering website for every shop" },
         { icon: Smartphone, label: "Customer mobile app" },
-        { icon: LayoutDashboard, label: "Owner panel with orders, menu & reports" },
-        { icon: Bike, label: "Rider app, kitchen & waiter panels" },
+        { icon: LayoutDashboard, label: "Owner panel with orders, catalogue & reports" },
+        { icon: Bike, label: "Rider app, plus kitchen & waiter panels for food shops" },
     ];
 
     return (

@@ -128,9 +128,9 @@ export default function Services() {
                                                 <span className="inline-flex items-center gap-2 rounded-full bg-brand-foreground/15 px-3 py-1 text-xs font-bold uppercase tracking-wider">
                                                     <Store className="h-3.5 w-3.5" /> Our Software Product
                                                 </span>
-                                                <h3 className="mt-4 text-2xl sm:text-3xl font-extrabold">Online Ordering Software for Restaurants</h3>
+                                                <h3 className="mt-4 text-2xl sm:text-3xl font-extrabold">Online Ordering Software for Shops</h3>
                                                 <p className="mt-3 text-brand-foreground/80 leading-relaxed">
-                                                    A customer ordering website and mobile app for every shop, plus an owner panel, rider app, and kitchen and waiter panels. We provide the software; you keep the profits.
+                                                    A customer ordering website and mobile app for every shop, plus an owner panel, a rider app, and kitchen and waiter panels for food shops. We provide the software; you keep the profits.
                                                 </p>
                                             </div>
                                             <div className="flex flex-wrap gap-3 shrink-0">
